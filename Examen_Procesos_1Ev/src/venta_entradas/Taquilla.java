@@ -11,14 +11,15 @@ public class Taquilla {
 
     public void venderEntrada() {
         synchronized (lock) {
-            entradasDisponibles--;
-            if (entradasDisponibles < 0) {
-                entradasDisponibles = 0;
+            if (entradasDisponibles > 0) {
+                entradasDisponibles--;
             }
         }
     }
 
     public int getEntradasDisponibles() {
-        return entradasDisponibles;
+        synchronized (lock) {
+            return entradasDisponibles;
+        }
     }
 }
